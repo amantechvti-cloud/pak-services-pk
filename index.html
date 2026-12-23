@@ -46,7 +46,7 @@
       </div>
     </div>
 
-    <!-- 3 Isolated Category Tabs -->
+    <!-- Category Tabs (Latest Updates first + 3 Isolated Categories) -->
     <nav class="bg-[#166534] border-t border-white/15">
       <div id="categoryTabs" class="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-2.5"></div>
     </nav>
@@ -59,7 +59,7 @@
       <!-- Active Column -->
       <section class="lg:col-span-8">
         <div class="flex items-center justify-between mb-4">
-          <h1 id="activeHeading" class="text-xl font-bold text-slate-900">Govt Jobs</h1>
+          <h1 id="activeHeading" class="text-xl font-bold text-slate-900">Latest Updates</h1>
           <span id="activeCount" class="text-xs font-medium bg-emerald-100 text-[#15803D] px-2.5 py-1 rounded-full">0 Active</span>
         </div>
         <div id="activePostsList" class="space-y-3.5"></div>
@@ -106,6 +106,7 @@
       <div>
         <div class="font-bold text-base mb-2">Categories</div>
         <ul class="space-y-1.5 text-xs text-white/90">
+          <li><button type="button" onclick="selectCategory('Latest Updates')" class="hover:underline">Latest Updates</button></li>
           <li><button type="button" onclick="selectCategory('Govt Jobs')" class="hover:underline">Govt Jobs</button></li>
           <li><button type="button" onclick="selectCategory('Govt Schemes')" class="hover:underline">Govt Schemes</button></li>
           <li><button type="button" onclick="selectCategory('University & College Admissions')" class="hover:underline">University & College Admissions</button></li>
@@ -213,14 +214,15 @@
   </div>
 
   <script>
-    // Default Admin Password (change before publishing if desired; client-side starter lock)
+    // Default Admin Password (replace with your own password before publishing)
     const ADMIN_PASSWORD = "admin123";
     const STORAGE_KEY = "pak_services_pk_state_v1";
-    const CATEGORIES = ["Govt Jobs", "Govt Schemes", "University & College Admissions"];
+    const LATEST_TAB = "Latest Updates";
+    const CATEGORIES = [LATEST_TAB, "Govt Jobs", "Govt Schemes", "University & College Admissions"];
 
     // No external APIs, RSS, or auto-fetching: only manual posts added in Admin Panel are displayed.
     const DEFAULT_STATE = {
-      activeCategory: "Govt Jobs",
+      activeCategory: LATEST_TAB,
       settings: {
         logoUrl: "",
         youtubeUrl: "https://youtube.com",
@@ -253,7 +255,15 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        return { ...structuredClone(DEFAULT_STATE), ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) } };
+        const merged = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+        if (!CATEGORIES.includes(merged.activeCategory)) {
+          merged.activeCategory = LATEST_TAB;
+        }
+        return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
@@ -273,7 +283,7 @@
     }
 
     function selectCategory(cat) {
-      state.activeCategory = cat;
+      state.activeCategory = CATEGORIES.includes(cat) ? cat : LATEST_TAB;
       saveState();
       render();
     }
@@ -312,21 +322,22 @@
 
     function renderPosts() {
       const cat = state.activeCategory;
+      const isLatest = cat === LATEST_TAB;
       document.getElementById("activeHeading").textContent = cat;
 
       const q = searchQuery.trim().toLowerCase();
-      const catPosts = state.posts.filter(p => p.category === cat);
+      const pool = isLatest ? state.posts : state.posts.filter(p => p.category === cat);
 
       const active = [];
       const archive = [];
 
-      for (const p of catPosts) {
+      for (const p of pool) {
         const past = daysPastExpiry(p.lastDate);
         if (past > 30) continue; // Auto-delete after 30 days past expiry
         if (past > 3) {
           archive.push({ ...p, past });
         } else {
-          if (!q || `${p.title} ${p.department} ${p.eligibility}`.toLowerCase().includes(q)) {
+          if (!q || `${p.title} ${p.department} ${p.eligibility} ${p.category}`.toLowerCase().includes(q)) {
             active.push(p);
           }
         }
@@ -338,7 +349,10 @@
       activeEl.innerHTML = active.length ? active.map(p => `
         <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
-            <h3 class="font-bold text-slate-900 text-base">${escapeHtml(p.title)}</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-slate-900 text-base">${escapeHtml(p.title)}</h3>
+              ${isLatest ? `<span class="text-[10px] font-semibold bg-emerald-50 text-[#15803D] border border-emerald-200 px-2 py-0.5 rounded-full">${escapeHtml(p.category)}</span>` : ""}
+            </div>
             <p class="text-xs text-slate-600">${escapeHtml(p.department)} · ${escapeHtml(p.eligibility)}</p>
             <p class="text-xs font-medium text-[#15803D]">Last Date: ${escapeHtml(p.lastDate)}</p>
           </div>
@@ -357,9 +371,9 @@
             <div class="text-xs font-semibold text-slate-800">${escapeHtml(p.title)}</div>
             <span class="text-[10px] font-semibold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full shrink-0">Expired ${p.past} days ago</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(p.department)} · Closed ${escapeHtml(p.lastDate)}</div>
+          <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(p.category)} · ${escapeHtml(p.department)} · Closed ${escapeHtml(p.lastDate)}</div>
         </div>
-      `).join("") : `<div class="text-xs text-slate-500 py-4 text-center">No archived items in this category.</div>`;
+      `).join("") : `<div class="text-xs text-slate-500 py-4 text-center">No archived items in this view.</div>`;
     }
 
     function renderPortfolio() {
