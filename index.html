@@ -163,12 +163,12 @@
     </div>
   </div>
 
-  <!-- Info Modal (About / Contact Placeholders) -->
+  <!-- Info Modal -->
   <div id="infoModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-lg">
       <div class="flex items-center justify-between mb-3">
         <h3 id="infoModalTitle" class="font-bold text-base"></h3>
-        <button onclick="closeModal('infoModal')" class="text-slate-500 hover:text-slate-800 text-lg">&times;</button>
+        <button type="button" onclick="closeModal('infoModal')" class="text-slate-500 hover:text-slate-800 text-lg">&times;</button>
       </div>
       <p id="infoModalBody" class="text-sm text-slate-600 whitespace-pre-line"></p>
     </div>
@@ -179,7 +179,7 @@
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-lg">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-bold text-base">Admin Login</h3>
-        <button onclick="closeModal('adminLoginModal')" class="text-slate-500 hover:text-slate-800 text-lg">&times;</button>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="text-slate-500 hover:text-slate-800 text-lg">&times;</button>
       </div>
       <form id="loginForm" class="space-y-3">
         <input id="adminEmail" type="email" placeholder="Admin Gmail (optional note)" class="w-full border rounded-lg px-3 py-2 text-sm" />
@@ -194,7 +194,7 @@
     <div class="bg-white rounded-xl max-w-3xl w-full mx-auto p-6 shadow-xl my-6 space-y-6">
       <div class="flex items-center justify-between border-b pb-3">
         <h3 class="font-bold text-lg text-[#15803D]">Pak ServicesPk — Admin Panel</h3>
-        <button onclick="logoutAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium">Lock & Exit</button>
+        <button type="button" onclick="logoutAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium">Lock & Exit</button>
       </div>
 
       <!-- Add Post -->
@@ -214,7 +214,7 @@
         <input id="postTitle" type="text" required placeholder="Title (e.g. Police Constable Jobs)" class="border rounded-lg px-3 py-2 text-sm bg-white" />
         <input id="postDept" type="text" required placeholder="Department / Authority" class="border rounded-lg px-3 py-2 text-sm bg-white" />
 
-        <!-- Per-job Video Link (Visible right here, NOT hidden) -->
+        <!-- Per-job Video Link -->
         <input id="postVideo" type="url" placeholder="YouTube Video Link for THIS job (optional, e.g. https://youtu.be/...)"
           class="md:col-span-2 border-2 border-red-200 rounded-lg px-3 py-2 text-sm bg-white focus:border-red-400 focus:outline-none" />
 
@@ -222,7 +222,7 @@
         <textarea id="postArticle" rows="12" placeholder="Paste full job advertisement / 500–2000 word article here..."
           class="md:col-span-2 border rounded-lg px-3.5 py-2.5 text-sm bg-white leading-relaxed resize-y"></textarea>
 
-        <!-- Apply Here Link (Visible right below article) -->
+        <!-- Apply Here Link -->
         <input id="postApply" type="url" placeholder="Apply Here Official Form / Website URL (optional, e.g. https://...)"
           class="md:col-span-2 border-2 border-emerald-200 rounded-lg px-3 py-2 text-sm bg-white focus:border-emerald-500 focus:outline-none" />
 
@@ -301,18 +301,28 @@
       posts: []
     };
 
+    function cloneDefaultState() {
+      if (typeof structuredClone === "function") {
+        return structuredClone(DEFAULT_STATE);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
     let state = loadState();
     let searchQuery = "";
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return cloneDefaultState();
         const parsed = JSON.parse(raw);
+        const def = cloneDefaultState();
         const merged = {
-          ...structuredClone(DEFAULT_STATE),
+          ...def,
           ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          portfolio: { ...def.portfolio, ...(parsed.portfolio || {}) },
+          posts: Array.isArray(parsed.posts) ? parsed.posts : []
         };
         if (!merged.settings.youtubeUrl || merged.settings.youtubeUrl === "https://youtube.com") {
           merged.settings.youtubeUrl = "https://www.youtube.com/@PakServicesPK";
@@ -322,7 +332,7 @@
         }
         return merged;
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return cloneDefaultState();
       }
     }
 
@@ -334,8 +344,8 @@
       if (!dateStr) return "";
       const parts = String(dateStr).split("-");
       if (parts.length !== 3) return dateStr;
-      if (parts[0].length === 2 && parts[2].length === 4) return dateStr; // already DD-MM-YYYY
-      return `${parts[2]}-${parts[1]}-${parts[0]}`; // convert YYYY-MM-DD to DD-MM-YYYY
+      if (parts[0].length === 2 && parts[2].length === 4) return dateStr;
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
     }
 
     function daysPastExpiry(lastDateStr) {
@@ -345,9 +355,9 @@
       const parts = rawParts.map(Number);
       let d, m, y;
       if (rawParts[0].length === 4) {
-        [y, m, d] = parts; // YYYY-MM-DD
+        [y, m, d] = parts;
       } else {
-        [d, m, y] = parts; // DD-MM-YYYY
+        [d, m, y] = parts;
       }
       const expUtc = Date.UTC(y || 2000, (m || 1) - 1, d || 1);
       return Math.floor((todayUtc - expUtc) / 86400000);
@@ -406,7 +416,6 @@
 
       document.getElementById("detailLastDate").textContent = formatDateDMY(p.lastDate);
 
-      // Video Guide ABOVE the article
       const videoHref = escapeAttr(p.videoGuideUrl || "#");
       const topVideoBox = document.getElementById("detailTopVideo");
       const topVideoLink = document.getElementById("detailTopVideoLink");
@@ -418,13 +427,11 @@
         topVideoBox.classList.add("hidden");
       }
 
-      // Article text
       const articleEl = document.getElementById("detailArticle");
       const articleText = (p.article || "").trim();
       articleEl.textContent = articleText;
       articleEl.classList.toggle("hidden", !articleText);
 
-      // Apply Here BELOW the article
       const applyHref = escapeAttr(p.applyUrl || "#");
       const applyPrimary = document.getElementById("detailApplyPrimary");
       if (applyHref !== "#") {
@@ -616,7 +623,7 @@
             <span class="font-semibold text-slate-900">${escapeHtml(p.title)}</span>
             <span class="text-slate-500"> · ${escapeHtml(p.category)} · Last: ${escapeHtml(formatDateDMY(p.lastDate))}</span>
           </div>
-          <button onclick="deletePost('${p.id}')" class="text-red-600 hover:underline font-medium">Delete</button>
+          <button type="button" onclick="deletePost('${escapeHtml(p.id)}')" class="text-red-600 hover:underline font-medium">Delete</button>
         </div>
       `).join("");
     }
@@ -628,7 +635,14 @@
     function importJson() {
       try {
         const parsed = JSON.parse(document.getElementById("jsonBox").value);
-        state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        const def = cloneDefaultState();
+        state = {
+          ...def,
+          ...parsed,
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          portfolio: { ...def.portfolio, ...(parsed.portfolio || {}) },
+          posts: Array.isArray(parsed.posts) ? parsed.posts : []
+        };
         saveState();
         render();
         renderAdminPosts();
@@ -639,4 +653,20 @@
     }
 
     function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;",
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(str) {
+      const s = String(str ?? "#").trim();
+      return /^https?:\/\//i.test(s) || s === "#" ? escapeHtml(s) : "#";
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderPosts();
+    });
+
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
