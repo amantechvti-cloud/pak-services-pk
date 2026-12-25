@@ -6,74 +6,106 @@
   <title>PakServicesPK - Jobs, Schemes and Admissions</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: #f8fafc; color: #0f172a; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 14px; width: 100%; }
+
     header { background: #fff; border-bottom: 1px solid #e2e8f0; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #064e3b; font-size: 20px; font-weight: 800; }
-    .brand-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #b45309; font-size: 16px; }
-    .header-actions { display: flex; gap: 10px; }
-    .btn-outline { text-decoration: none; font-size: 13px; font-weight: 600; color: #0f172a; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; background: #fff; cursor: pointer; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #064e3b; font-size: 19px; font-weight: 800; }
+    .brand-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #b45309; font-size: 15px; }
+    .btn-outline { text-decoration: none; font-size: 12.5px; font-weight: 600; color: #0f172a; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; background: #fff; cursor: pointer; }
     .btn-outline:hover { background: #f1f5f9; }
-    .nav-bar { display: flex; gap: 20px; padding: 8px 0 12px; flex-wrap: wrap; }
-    .nav-bar a { text-decoration: none; color: #334155; font-size: 14px; font-weight: 600; }
+    .nav-bar { display: flex; gap: 18px; padding: 6px 0 10px; flex-wrap: wrap; }
+    .nav-bar a { text-decoration: none; color: #334155; font-size: 13.5px; font-weight: 600; }
     .nav-bar a.active, .nav-bar a:hover { color: #047857; }
-    main { flex: 1; }
-    .hero-wrapper { padding: 18px 0; }
-    .hero { background: linear-gradient(120deg, #022c22 0%, #065f46 55%, #059669 100%); border-radius: 12px; padding: 28px 24px; color: #fff; }
-    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 14px; color: #d1fae5; margin-bottom: 18px; }
-    .search-box { display: flex; background: #fff; border-radius: 8px; padding: 4px; max-width: 520px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
-    .search-box input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 14px; color: #0f172a; border-radius: 6px; }
-    .search-box button { background: #d97706; color: #fff; border: none; border-radius: 6px; padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+    main { flex: 1; padding-bottom: 28px; }
+    .hero-wrapper { padding: 14px 0; }
+    .hero { background: linear-gradient(120deg, #022c22 0%, #065f46 55%, #059669 100%); border-radius: 12px; padding: 22px; color: #fff; }
+    .hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; color: #d1fae5; margin-bottom: 14px; }
+    .search-box { display: flex; background: #fff; border-radius: 8px; padding: 3px; max-width: 520px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    .search-box input { flex: 1; border: none; outline: none; padding: 8px 11px; font-size: 13.5px; color: #0f172a; border-radius: 6px; }
+    .search-box button { background: #d97706; color: #fff; border: none; border-radius: 6px; padding: 8px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .search-box button:hover { background: #b45309; }
-    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-    .cat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); cursor: pointer; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .cat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; color: #0f172a; font-weight: 700; font-size: 13px; cursor: pointer; }
     .cat-card:hover { border-color: #10b981; }
-    .section-title { font-size: 18px; font-weight: 800; color: #0f172a; border-left: 4px solid #d97706; padding-left: 10px; margin-bottom: 14px; }
-    .updates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 28px; }
-    .post-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; display: flex; align-items: flex-start; gap: 10px; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); cursor: pointer; transition: border-color 0.15s; }
-    .post-card:hover { border-color: #059669; background: #f8fafc; }
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
+
+    .content-split { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(220px, 0.9fr); gap: 16px; align-items: start; margin-bottom: 24px; }
+    .section-title { font-size: 16.5px; font-weight: 800; color: #0f172a; border-left: 4px solid #d97706; padding-left: 9px; margin-bottom: 10px; }
+
+    .updates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .post-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: border-color 0.15s; }
+    .post-card:hover { border-color: #059669; }
+    .post-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
     .badge-schemes { background: #dcfce7; color: #166534; }
     .badge-jobs { background: #e0f2fe; color: #075985; }
     .badge-latest { background: #fef3c7; color: #92400e; }
     .badge-adm { background: #ede9fe; color: #5b21b6; }
     .badge-archive { background: #e2e8f0; color: #334155; }
-    .post-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
-    .post-meta { font-size: 12px; color: #64748b; }
-    .empty-msg { grid-column: 1 / -1; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 18px; text-align: center; color: #64748b; font-size: 14px; }
-    .archive-section { margin-bottom: 36px; }
-    .bottom-disclaimer { background: #064e3b; color: #d1fae5; text-align: center; font-size: 12px; padding: 10px 12px; margin-top: auto; }
+    .post-card h3 { font-size: 13px; font-weight: 700; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-excerpt { font-size: 11.5px; color: #475569; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-meta { font-size: 11px; color: #64748b; }
+
+    .archive-col { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 12px; }
+    .archive-list { display: flex; flex-direction: column; gap: 6px; }
+    .archive-item { border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 9px; cursor: pointer; background: #f8fafc; }
+    .archive-item:hover { border-color: #64748b; background: #f1f5f9; }
+    .archive-item h4 { font-size: 12px; font-weight: 700; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 2px; }
+    .archive-item .post-meta { font-size: 10.5px; }
+
+    .empty-msg { grid-column: 1 / -1; background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; color: #64748b; font-size: 12.5px; }
+
+    #articlePage, #infoPage { display: none; padding: 16px 0; }
+    .article-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+    .article-title { font-size: 25px; font-weight: 800; color: #064e3b; margin: 10px 0; }
+    .article-meta { font-size: 13px; color: #64748b; margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .article-body { font-size: 15px; color: #1e293b; white-space: pre-wrap; margin-bottom: 18px; }
+    .ad-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #065f46; border-radius: 8px; padding: 14px; margin-bottom: 18px; }
+    .ad-box h4 { font-size: 14px; color: #064e3b; margin-bottom: 4px; }
+    .article-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-yt { background: #dc2626; color: #fff; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; }
+    .btn-apply-big { display: inline-block; background: #d97706; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-size: 16.5px; font-weight: 800; }
+    .btn-apply-big:hover { background: #b45309; }
+
+    footer.site-footer { background: #064e3b; color: #d1fae5; margin-top: auto; }
+    .footer-inner { padding: 22px 0 14px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+    .footer-inner h4 { color: #fff; font-size: 14.5px; margin-bottom: 8px; }
+    .footer-inner p, .footer-inner a { color: #d1fae5; font-size: 13px; text-decoration: none; display: block; margin-bottom: 5px; }
+    .footer-inner a:hover { text-decoration: underline; }
+    .bottom-disclaimer { background: #022c22; color: #a7f3d0; text-align: center; font-size: 12px; padding: 9px 12px; }
+
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #fff; border-radius: 12px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
-    .modal-card.small { max-width: 440px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .modal-head h3 { color: #064e3b; font-size: 18px; }
+    .modal-card { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; }
+    .modal-card.small { max-width: 420px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
     .modal-close { border: none; background: none; font-size: 24px; cursor: pointer; color: #64748b; }
-    .modal-input, .modal-textarea, .modal-select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
-    .modal-textarea { min-height: 110px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-green { background: #065f46; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-amber { background: #d97706; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-danger { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
-    .btn-sm { background: #0f172a; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
-    .btn-archive { background: #475569; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
+    .modal-input, .modal-textarea, .modal-select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 9px; font-size: 13.5px; }
+    .modal-textarea { min-height: 90px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .btn-green { background: #065f46; color: #fff; border: none; padding: 9px 13px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-amber { background: #d97706; color: #fff; border: none; padding: 9px 13px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-sm { background: #0f172a; color: #fff; border: none; padding: 5px 9px; border-radius: 5px; font-size: 12px; cursor: pointer; }
+    .btn-danger { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 5px; font-size: 12px; cursor: pointer; }
     .full-width { width: 100%; }
-    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .admin-tab { padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .admin-tabs { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+    .admin-tab { padding: 6px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .admin-tab.active { background: #065f46; color: #fff; border-color: #065f46; }
-    .admin-post-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; background: #f8fafc; }
-    .admin-post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .reader-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; color: #475569; }
-    .reader-body { font-size: 15px; color: #1e293b; white-space: pre-wrap; margin-bottom: 18px; }
-    .reader-link { display: inline-block; background: #065f46; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; margin-right: 8px; margin-top: 6px; }
-    .reader-link.yt { background: #dc2626; }
+    .admin-post-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 7px; background: #f8fafc; }
+    .admin-post-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .content-split { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
     @media (max-width: 768px) {
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
       .updates-grid, .form-row { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 22px; }
-      .admin-post-item { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 21px; }
     }
   </style>
 </head>
@@ -81,69 +113,96 @@
   <header>
     <div class="container">
       <div class="header-top">
-        <a href="#" class="brand"><span class="brand-icon">🏛</span>PakServicesPK</a>
-        <div class="header-actions">
-          <button type="button" id="langToggle" class="btn-outline">اردو</button>
-          <button type="button" id="openAdminBtn" class="btn-outline">Admin Login</button>
-        </div>
+        <a href="#home" class="brand" id="homeBrand"><span class="brand-icon">🏛</span>PakServicesPK</a>
+        <button type="button" id="langToggle" class="btn-outline">اردو</button>
       </div>
       <nav class="nav-bar">
         <a href="#home" class="active" data-cat="all">Home</a>
-        <a href="#latest" data-cat="latest">Latest Updates</a>
         <a href="#govt-jobs" data-cat="Govt Jobs">Govt Jobs</a>
         <a href="#govt-schemes" data-cat="Govt Schemes">Govt Schemes</a>
-        <a href="#admissions" data-cat="Admissions">Admissions</a>
+        <a href="#admissions" data-cat="University/College Admissions">University/College Admissions</a>
         <a href="#archive" data-cat="Archive">Previous Archive</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-wrapper">
-      <div class="hero">
-        <h1 id="heroTitle">Jobs, Schemes and Admissions in one place</h1>
-        <p id="heroSub">Clear and simple information for Pakistan.</p>
-        <form class="search-box" id="searchForm">
-          <input type="text" id="searchInput" placeholder="Search jobs, schemes, admissions..." />
-          <button type="submit">Search</button>
-        </form>
+    <div id="homeView">
+      <section class="hero-wrapper">
+        <div class="hero">
+          <h1 id="heroTitle">Jobs, Schemes and Admissions in one place</h1>
+          <p id="heroSub">Clear and simple information for Pakistan.</p>
+          <form class="search-box" id="searchForm">
+            <input type="text" id="searchInput" placeholder="Search govt jobs, schemes, admissions..." />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="cat-grid">
+        <div class="cat-card" data-cat="all">⚡ Latest Updates</div>
+        <div class="cat-card" data-cat="Govt Jobs">💼 Govt Jobs</div>
+        <div class="cat-card" data-cat="Govt Schemes">🏛 Govt Schemes</div>
+        <div class="cat-card" data-cat="University/College Admissions">🎓 University/College Admissions</div>
+      </section>
+
+      <section class="content-split">
+        <div>
+          <h2 class="section-title" id="latestHeading">Latest Updates</h2>
+          <div class="updates-grid" id="updatesGrid"></div>
+        </div>
+        <aside class="archive-col" id="archiveCol">
+          <h2 class="section-title">Archive</h2>
+          <div class="archive-list" id="archiveList"></div>
+        </aside>
+      </section>
+    </div>
+
+    <section id="articlePage">
+      <button type="button" class="back-btn" id="backFromArticle">&larr; Back to Updates</button>
+      <article class="article-card">
+        <span id="artBadge" class="badge badge-jobs">Category</span>
+        <h1 id="artTitle" class="article-title"></h1>
+        <div id="artMeta" class="article-meta"></div>
+        <div id="artBody" class="article-body"></div>
+        <div class="ad-box">
+          <h4>Official Advertisement &amp; Notes</h4>
+          <div id="artAd" class="article-body" style="margin-bottom:0; font-size:14px;"></div>
+        </div>
+        <div class="article-actions">
+          <a id="artApplyBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-apply-big">Apply Here &rarr;</a>
+          <a id="artVideoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-yt" style="display:none;">Watch Video Guide (@pakervicespk)</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="infoPage">
+      <button type="button" class="back-btn" id="backFromInfo">&larr; Back to Home</button>
+      <div class="article-card">
+        <h1 id="infoTitle" class="article-title"></h1>
+        <div id="infoBody" class="article-body"></div>
       </div>
-    </section>
-
-    <section class="cat-grid">
-      <div class="cat-card" data-cat="latest">⚡ Latest Updates</div>
-      <div class="cat-card" data-cat="Govt Jobs">💼 Govt Jobs</div>
-      <div class="cat-card" data-cat="Govt Schemes">🏛 Govt Schemes</div>
-      <div class="cat-card" data-cat="Admissions">🎓 Admissions</div>
-    </section>
-
-    <section id="latest">
-      <h2 class="section-title" id="latestHeading">Latest Updates</h2>
-      <div class="updates-grid" id="updatesGrid"></div>
-    </section>
-
-    <section id="archive" class="archive-section">
-      <h2 class="section-title">Previous Archive</h2>
-      <div class="updates-grid" id="archiveGrid"></div>
     </section>
   </main>
 
-  <footer class="bottom-disclaimer">Private information portal • Not a government website</footer>
-
-  <div id="postModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="readerTitle">Post Title</h3>
-        <button type="button" class="modal-close" id="closePostModal">&times;</button>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h4>About PakServicesPK</h4>
+        <p id="footerDesc"></p>
       </div>
-      <div class="reader-meta">
-        <span id="readerBadge" class="badge badge-jobs">Category</span>
-        <span id="readerDates"></span>
+      <div>
+        <h4>Information</h4>
+        <a href="#about" id="openAboutLink">About Us</a>
+        <a href="#contact" id="openContactLink">Contact Us</a>
       </div>
-      <div id="readerBody" class="reader-body"></div>
-      <div id="readerLinks"></div>
+      <div>
+        <h4>Contact Details</h4>
+        <p id="footerContactSummary"></p>
+      </div>
     </div>
-  </div>
+    <div class="bottom-disclaimer">Private information portal • Not a government website</div>
+  </footer>
 
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-card small" id="adminModalCard">
@@ -151,20 +210,18 @@
         <h3 id="adminModalTitle">Admin Login</h3>
         <button type="button" id="closeAdminBtn" class="modal-close">&times;</button>
       </div>
-
       <div id="loginView">
         <input id="adminPass" type="password" placeholder="Enter Admin Password" class="modal-input" />
         <button type="button" id="loginSubmitBtn" class="btn-green full-width">Login</button>
         <p id="loginMsg" style="color:#b91c1c; font-size:12px; margin-top:8px;"></p>
       </div>
-
       <div id="adminPanelView" style="display:none;">
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-tab="addTab">+ Add / Edit Post</button>
-          <button type="button" class="admin-tab" data-tab="manageTab">Manage All Posts</button>
+          <button type="button" class="admin-tab" data-tab="manageTab">Posts</button>
+          <button type="button" class="admin-tab" data-tab="pagesTab">About &amp; Contact</button>
           <button type="button" class="admin-tab" data-tab="logoutTab" style="margin-left:auto; color:#b91c1c;">Logout</button>
         </div>
-
         <div id="addTab">
           <input type="hidden" id="editPostId" />
           <input id="newTitle" type="text" placeholder="Post Title" class="modal-input" />
@@ -172,365 +229,273 @@
             <select id="newCat" class="modal-select">
               <option value="Govt Jobs">Govt Jobs</option>
               <option value="Govt Schemes">Govt Schemes</option>
-              <option value="Admissions">Admissions</option>
-              <option value="Latest Updates">Latest Updates</option>
-              <option value="Archive">Archive</option>
+              <option value="University/College Admissions">University/College Admissions</option>
             </select>
             <input id="newLastDate" type="text" placeholder="Last Date (DD-MM-YYYY)" class="modal-input" />
           </div>
-          <textarea id="newBody" class="modal-textarea" placeholder="Full post details, eligibility, how to apply, official advertisement instructions..."></textarea>
-          <input id="newVideo" type="url" placeholder="YouTube Guide URL (optional, e.g. https://youtube.com/@pakervicespk)" class="modal-input" />
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:9px;">
+            <input type="checkbox" id="newArchived" /> Move to Archive (Expired)
+          </label>
+          <textarea id="newBody" class="modal-textarea" placeholder="Full post details, eligibility, instructions..."></textarea>
+          <textarea id="newAd" class="modal-textarea" style="min-height:65px;" placeholder="Official advertisement summary..."></textarea>
+          <div class="form-row">
+            <input id="newApplyUrl" type="url" placeholder="Official Apply URL (https://...)" class="modal-input" />
+            <input id="newVideoUrl" type="url" placeholder="YouTube Guide URL (optional)" class="modal-input" />
+          </div>
           <button type="button" id="savePostBtn" class="btn-amber full-width">Publish Post</button>
         </div>
-
-        <div id="manageTab" style="display:none;">
-          <div id="manageList"></div>
+        <div id="manageTab" style="display:none;"><div id="manageList"></div></div>
+        <div id="pagesTab" style="display:none;">
+          <textarea id="cfgDesc" class="modal-textarea" style="min-height:65px;" placeholder="Footer Website Description"></textarea>
+          <textarea id="cfgAbout" class="modal-textarea" placeholder="About Us full text"></textarea>
+          <textarea id="cfgContact" class="modal-textarea" style="min-height:75px;" placeholder="Contact Us details"></textarea>
+          <button type="button" id="saveConfigBtn" class="btn-green full-width">Save About &amp; Contact</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "pakservicespk_posts_v1";
+    const POSTS_KEY = "pakservicespk_posts_v2";
+    const CONFIG_KEY = "pakservicespk_config_v1";
+
+    const DEFAULT_CONFIG = {
+      description: "PakServicesPK shares verified summaries of government jobs, government schemes, and university/college admissions in Pakistan with clear deadlines and application guides.",
+      about: "PakServicesPK is an independent information portal created to help students and job seekers in Pakistan find government jobs, government schemes, and university/college admissions in one clean place.",
+      contact: "Email: contact@pakservicespk.example\nYouTube: https://www.youtube.com/@pakervicespk"
+    };
 
     const DEFAULT_POSTS = [
-      {
-        id: "p1",
-        title: "Youth Skill & Digital Support Scheme 2027",
-        category: "Govt Schemes",
-        postDate: "25-12-2026",
-        lastDate: "31-01-2027",
-        archived: false,
-        body: "Overview:\nThis program provides youth with digital skills training, freelancing support, and certification.\n\nEligibility:\n- Pakistani citizens\n- Basic computer literacy\n\nHow to Apply:\nSubmit your application before the last date through the official advertisement instructions.",
-        videoUrl: "https://www.youtube.com/@pakervicespk"
-      },
-      {
-        id: "p2",
-        title: "University & College Admissions (Spring 2027)",
-        category: "Admissions",
-        postDate: "25-12-2026",
-        lastDate: "20-01-2027",
-        archived: false,
-        body: "Spring 2027 admissions are open for undergraduate and diploma programs.\n\nRequired Documents:\n- Academic transcripts\n- CNIC / B-Form\n- Passport-size photographs\n\nNote: Always verify the official university prospectus before submitting fees.",
-        videoUrl: "https://www.youtube.com/@pakervicespk"
-      },
-      {
-        id: "p3",
-        title: "Latest Government Jobs 2026–2027: Administrative & IT Staff",
-        category: "Govt Jobs",
-        postDate: "25-12-2026",
-        lastDate: "15-01-2027",
-        archived: false,
-        body: "Applications are invited for Administrative and IT Staff positions.\n\nHow to Apply:\n1. Review the official advertisement carefully.\n2. Prepare required educational documents.\n3. Submit your application before 15-01-2027.",
-        videoUrl: "https://www.youtube.com/@pakervicespk"
-      },
-      {
-        id: "p4",
-        title: "SAMPLE post 1 (sirf misaal)",
-        category: "Latest Updates",
-        postDate: "24-12-2026",
-        lastDate: "25-01-2027",
-        archived: false,
-        body: "Sample announcement for previewing layout, dates, and modal reading.",
-        videoUrl: ""
-      },
-      {
-        id: "a1",
-        title: "Previous Government Jobs Record (2026)",
-        category: "Archive",
-        postDate: "10-11-2026",
-        lastDate: "30-11-2026",
-        archived: true,
-        body: "This recruitment notice is now closed and moved to the Previous Archive for reference only.",
-        videoUrl: ""
-      },
-      {
-        id: "a2",
-        title: "Previous Admissions & Schemes Archive",
-        category: "Archive",
-        postDate: "01-10-2026",
-        lastDate: "20-10-2026",
-        archived: true,
-        body: "Archived record of previous university admissions and government scheme announcements from October 2026.",
-        videoUrl: ""
-      }
+      { id: "p1", title: "Youth Skill & Digital Support Scheme 2027", category: "Govt Schemes", postDate: "25-12-2026", lastDate: "31-01-2027", archived: false, body: "Digital skills training, freelancing guidance, and certification support for Pakistani youth.", adDetails: "Verify eligibility before applying.", applyUrl: "https://example.com/scheme-apply", videoUrl: "https://www.youtube.com/@pakervicespk" },
+      { id: "p2", title: "University & College Admissions (Spring 2027)", category: "University/College Admissions", postDate: "25-12-2026", lastDate: "20-01-2027", archived: false, body: "Spring 2027 admissions are open for undergraduate and diploma programs.", adDetails: "Check merit lists and prospectus.", applyUrl: "https://example.com/admissions-apply", videoUrl: "https://www.youtube.com/@pakervicespk" },
+      { id: "p3", title: "Latest Government Jobs 2026–2027: IT Staff", category: "Govt Jobs", postDate: "25-12-2026", lastDate: "15-01-2027", archived: false, body: "Applications are invited for Administrative and IT Staff vacancies.", adDetails: "Read official ad before fee submission.", applyUrl: "https://example.com/jobs-apply", videoUrl: "https://www.youtube.com/@pakervicespk" },
+      { id: "a1", title: "Expired: Federal Recruitment Notice", category: "Govt Jobs", postDate: "10-11-2026", lastDate: "30-11-2026", archived: true, body: "Deadline has passed.", adDetails: "Closed advertisement.", applyUrl: "", videoUrl: "" }
     ];
 
-    function loadPosts() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return [...DEFAULT_POSTS];
+    function loadJson(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback)); }
+      catch (e) { return JSON.parse(JSON.stringify(fallback)); }
     }
-
-    function savePosts(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function isSafeUrl(url) {
+      if (!url) return false;
+      try { const u = new URL(url); return u.protocol === "https:" || u.protocol === "http:"; }
+      catch (e) { return false; }
     }
-
     function getBadgeClass(cat, archived) {
-      if (archived || cat === "Archive") return "badge-archive";
+      if (archived) return "badge-archive";
       if (cat === "Govt Jobs") return "badge-jobs";
       if (cat === "Govt Schemes") return "badge-schemes";
-      if (cat === "Admissions") return "badge-adm";
+      if (cat === "University/College Admissions") return "badge-adm";
       return "badge-latest";
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      let posts = loadPosts();
+      let posts = loadJson(POSTS_KEY, DEFAULT_POSTS);
+      let config = loadJson(CONFIG_KEY, DEFAULT_CONFIG);
       let activeCategory = "all";
 
+      const homeView = document.getElementById("homeView");
+      const articlePage = document.getElementById("articlePage");
+      const infoPage = document.getElementById("infoPage");
       const updatesGrid = document.getElementById("updatesGrid");
-      const archiveGrid = document.getElementById("archiveGrid");
+      const archiveList = document.getElementById("archiveList");
       const searchInput = document.getElementById("searchInput");
-      const searchForm = document.getElementById("searchForm");
-      const latestHeading = document.getElementById("latestHeading");
 
-      const postModal = document.getElementById("postModal");
-      const closePostModal = document.getElementById("closePostModal");
-
-      const adminModal = document.getElementById("adminModal");
-      const adminModalCard = document.getElementById("adminModalCard");
-      const openAdminBtn = document.getElementById("openAdminBtn");
-      const closeAdminBtn = document.getElementById("closeAdminBtn");
-      const loginView = document.getElementById("loginView");
-      const adminPanelView = document.getElementById("adminPanelView");
-      const adminPass = document.getElementById("adminPass");
-      const loginMsg = document.getElementById("loginMsg");
-
-      function openPostReader(post) {
-        document.getElementById("readerTitle").textContent = post.title;
-        const badge = document.getElementById("readerBadge");
-        badge.textContent = post.archived ? "Archive" : post.category;
-        badge.className = "badge " + getBadgeClass(post.category, post.archived);
-        document.getElementById("readerDates").textContent =
-          `Posted: ${post.postDate} • ${post.archived ? "Closed" : "Last date"}: ${post.lastDate}`;
-        document.getElementById("readerBody").textContent = post.body || "Full details will be updated soon.";
-
-        const linksDiv = document.getElementById("readerLinks");
-        linksDiv.innerHTML = "";
-        if (post.videoUrl) {
-          const yt = document.createElement("a");
-          yt.href = post.videoUrl;
-          yt.target = "_blank";
-          yt.rel = "noopener";
-          yt.className = "reader-link yt";
-          yt.textContent = "Watch Video Guide (@pakervicespk)";
-          linksDiv.appendChild(yt);
-        }
-        postModal.style.display = "flex";
+      function syncFooterConfig() {
+        document.getElementById("footerDesc").textContent = config.description;
+        document.getElementById("footerContactSummary").textContent = config.contact;
+        document.getElementById("cfgDesc").value = config.description;
+        document.getElementById("cfgAbout").value = config.about;
+        document.getElementById("cfgContact").value = config.contact;
       }
 
-      closePostModal.addEventListener("click", () => { postModal.style.display = "none"; });
-      postModal.addEventListener("click", (e) => { if (e.target === postModal) postModal.style.display = "none"; });
+      function showView(viewName) {
+        homeView.style.display = viewName === "home" ? "block" : "none";
+        articlePage.style.display = viewName === "article" ? "block" : "none";
+        infoPage.style.display = viewName === "info" ? "block" : "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
-      function createCard(post) {
+      function openPostPage(post) {
+        const badge = document.getElementById("artBadge");
+        badge.textContent = post.archived ? "Archived / Expired" : post.category;
+        badge.className = "badge " + getBadgeClass(post.category, post.archived);
+        document.getElementById("artTitle").textContent = post.title;
+        document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate}`;
+        document.getElementById("artBody").textContent = post.body || "Details will be updated soon.";
+        document.getElementById("artAd").textContent = post.adDetails || "Official advertisement details not attached yet.";
+        const applyBtn = document.getElementById("artApplyBtn");
+        const safeApply = isSafeUrl(post.applyUrl) ? post.applyUrl : "";
+        applyBtn.style.display = safeApply ? "inline-block" : "none";
+        if (safeApply) applyBtn.href = safeApply;
+        const ytBtn = document.getElementById("artVideoBtn");
+        const safeVideo = isSafeUrl(post.videoUrl) ? post.videoUrl : "";
+        ytBtn.style.display = safeVideo ? "inline-block" : "none";
+        if (safeVideo) ytBtn.href = safeVideo;
+        showView("article");
+      }
+
+      function makeCard(post) {
         const card = document.createElement("div");
         card.className = "post-card";
         card.innerHTML = `
-          <span class="badge ${getBadgeClass(post.category, post.archived)}">${post.archived ? "Archive" : post.category}</span>
-          <div class="post-info">
-            <h3>${post.title}</h3>
-            <div class="post-meta">${post.postDate} • ${post.archived ? "Closed" : "Last date"}: ${post.lastDate}</div>
+          <div class="post-top">
+            <span class="badge ${getBadgeClass(post.category, false)}">${post.category}</span>
+            <span class="post-meta">${post.lastDate}</span>
           </div>
+          <h3>${post.title}</h3>
+          <div class="post-excerpt">${post.body || ""}</div>
         `;
-        card.addEventListener("click", () => openPostReader(post));
+        card.addEventListener("click", () => openPostPage(post));
         return card;
       }
 
-      function renderPosts() {
-        const query = (searchInput.value || "").toLowerCase().trim();
+      function makeArchiveItem(post) {
+        const item = document.createElement("div");
+        item.className = "archive-item";
+        item.innerHTML = `<h4>${post.title}</h4><div class="post-meta">Exp: ${post.lastDate}</div>`;
+        item.addEventListener("click", () => openPostPage(post));
+        return item;
+      }
+
+      function renderAll() {
+        const q = (searchInput.value || "").toLowerCase().trim();
         updatesGrid.innerHTML = "";
-        archiveGrid.innerHTML = "";
+        archiveList.innerHTML = "";
 
-        const activePosts = posts.filter((p) => {
-          if (p.archived || p.category === "Archive") return false;
-          const catOk = activeCategory === "all" || activeCategory === "latest" || activeCategory === "Archive" || p.category === activeCategory;
-          const searchOk = !query || p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || (p.body || "").toLowerCase().includes(query);
-          return catOk && searchOk;
-        });
+        const active = posts.filter((p) => !p.archived && (activeCategory === "all" || activeCategory === "Archive" || p.category === activeCategory) && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.body || "").toLowerCase().includes(q)));
+        const expired = posts.filter((p) => p.archived && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
 
-        const archivedPosts = posts.filter((p) => {
-          if (!p.archived && p.category !== "Archive") return false;
-          return !query || p.title.toLowerCase().includes(query) || (p.body || "").toLowerCase().includes(query);
-        });
+        document.getElementById("latestHeading").textContent = activeCategory === "all" || activeCategory === "Archive" ? "Latest Updates" : activeCategory;
+        updatesGrid.innerHTML = active.length ? "" : `<div class="empty-msg">No active posts found.</div>`;
+        active.forEach((p) => updatesGrid.appendChild(makeCard(p)));
 
-        latestHeading.textContent =
-          activeCategory === "all" || activeCategory === "latest" || activeCategory === "Archive"
-            ? "Latest Updates"
-            : activeCategory;
-
-        if (activePosts.length === 0) {
-          updatesGrid.innerHTML = `<div class="empty-msg">No matching posts found.</div>`;
-        } else {
-          activePosts.forEach((p) => updatesGrid.appendChild(createCard(p)));
-        }
-
-        if (archivedPosts.length === 0) {
-          archiveGrid.innerHTML = `<div class="empty-msg">No archived posts yet.</div>`;
-        } else {
-          archivedPosts.forEach((p) => archiveGrid.appendChild(createCard(p)));
-        }
+        archiveList.innerHTML = expired.length ? "" : `<div class="empty-msg">No archive posts.</div>`;
+        expired.forEach((p) => archiveList.appendChild(makeArchiveItem(p)));
 
         renderManageList();
       }
 
+      function switchTab(tab) {
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tab));
+        document.getElementById("addTab").style.display = tab === "addTab" ? "block" : "none";
+        document.getElementById("manageTab").style.display = tab === "manageTab" ? "block" : "none";
+        document.getElementById("pagesTab").style.display = tab === "pagesTab" ? "block" : "none";
+      }
+
       function renderManageList() {
-        const listEl = document.getElementById("manageList");
-        if (!listEl) return;
-        listEl.innerHTML = "";
+        const el = document.getElementById("manageList");
+        el.innerHTML = "";
         posts.forEach((post) => {
           const row = document.createElement("div");
           row.className = "admin-post-item";
-          row.innerHTML = `
-            <div>
-              <strong>${post.title}</strong>
-              <div class="post-meta">${post.archived ? "Archive" : post.category} • ${post.postDate} • Last: ${post.lastDate}</div>
-            </div>
-            <div class="admin-post-actions">
-              <button type="button" class="btn-sm" data-act="edit">Edit</button>
-              <button type="button" class="btn-archive" data-act="toggle">${post.archived ? "Restore" : "Archive"}</button>
-              <button type="button" class="btn-danger" data-act="delete">Delete</button>
-            </div>
-          `;
+          row.innerHTML = `<div><strong>${post.title}</strong><div class="post-meta">${post.archived ? "Archive" : post.category} • Last: ${post.lastDate}</div></div><div class="admin-post-actions"><button type="button" class="btn-sm" data-act="edit">Edit</button><button type="button" class="btn-sm" data-act="exp">${post.archived ? "Restore" : "Expire"}</button><button type="button" class="btn-danger" data-act="del">Delete</button></div>`;
           row.querySelector('[data-act="edit"]').addEventListener("click", () => {
             document.getElementById("editPostId").value = post.id;
             document.getElementById("newTitle").value = post.title;
-            document.getElementById("newCat").value = post.archived ? "Archive" : post.category;
+            document.getElementById("newCat").value = post.category;
             document.getElementById("newLastDate").value = post.lastDate;
+            document.getElementById("newArchived").checked = !!post.archived;
             document.getElementById("newBody").value = post.body || "";
-            document.getElementById("newVideo").value = post.videoUrl || "";
+            document.getElementById("newAd").value = post.adDetails || "";
+            document.getElementById("newApplyUrl").value = post.applyUrl || "";
+            document.getElementById("newVideoUrl").value = post.videoUrl || "";
             document.getElementById("savePostBtn").textContent = "Update Post";
-            switchAdminTab("addTab");
+            switchTab("addTab");
           });
-          row.querySelector('[data-act="toggle"]').addEventListener("click", () => {
-            post.archived = !post.archived;
-            if (!post.archived && post.category === "Archive") post.category = "Latest Updates";
-            savePosts(posts);
-            renderPosts();
-          });
-          row.querySelector('[data-act="delete"]').addEventListener("click", () => {
-            posts = posts.filter((item) => item.id !== post.id);
-            savePosts(posts);
-            renderPosts();
-          });
-          listEl.appendChild(row);
+          row.querySelector('[data-act="exp"]').addEventListener("click", () => { post.archived = !post.archived; localStorage.setItem(POSTS_KEY, JSON.stringify(posts)); renderAll(); });
+          row.querySelector('[data-act="del"]').addEventListener("click", () => { posts = posts.filter((x) => x.id !== post.id); localStorage.setItem(POSTS_KEY, JSON.stringify(posts)); renderAll(); });
+          el.appendChild(row);
         });
       }
-
-      function switchAdminTab(tabId) {
-        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabId));
-        document.getElementById("addTab").style.display = tabId === "addTab" ? "block" : "none";
-        document.getElementById("manageTab").style.display = tabId === "manageTab" ? "block" : "none";
-      }
-
-      document.querySelectorAll(".admin-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          if (tab.dataset.tab === "logoutTab") {
-            loginView.style.display = "block";
-            adminPanelView.style.display = "none";
-            adminModalCard.classList.add("small");
-            document.getElementById("adminModalTitle").textContent = "Admin Login";
-            adminPass.value = "";
-            adminModal.style.display = "none";
-            return;
-          }
-          switchAdminTab(tab.dataset.tab);
-        });
-      });
 
       document.querySelectorAll("[data-cat]").forEach((el) => {
         el.addEventListener("click", (e) => {
           e.preventDefault();
           activeCategory = el.dataset.cat;
           document.querySelectorAll(".nav-bar a").forEach((a) => a.classList.toggle("active", a.dataset.cat === activeCategory));
-          renderPosts();
-          document.getElementById(activeCategory === "Archive" ? "archive" : "latest").scrollIntoView({ behavior: "smooth" });
+          showView("home");
+          renderAll();
+          if (activeCategory === "Archive") document.getElementById("archiveCol").scrollIntoView({ behavior: "smooth" });
         });
       });
 
-      searchInput.addEventListener("input", renderPosts);
-      searchForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        renderPosts();
-        document.getElementById("latest").scrollIntoView({ behavior: "smooth" });
-      });
+      document.getElementById("homeBrand").addEventListener("click", (e) => { e.preventDefault(); activeCategory = "all"; showView("home"); renderAll(); });
+      document.getElementById("backFromArticle").addEventListener("click", () => showView("home"));
+      document.getElementById("backFromInfo").addEventListener("click", () => showView("home"));
+      document.getElementById("openAboutLink").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("infoTitle").textContent = "About Us"; document.getElementById("infoBody").textContent = config.about; showView("info"); });
+      document.getElementById("openContactLink").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("infoTitle").textContent = "Contact Us"; document.getElementById("infoBody").textContent = config.contact; showView("info"); });
+
+      searchInput.addEventListener("input", renderAll);
+      document.getElementById("searchForm").addEventListener("submit", (e) => { e.preventDefault(); renderAll(); });
 
       let isUrdu = false;
       document.getElementById("langToggle").addEventListener("click", (e) => {
         isUrdu = !isUrdu;
-        document.getElementById("heroTitle").textContent = isUrdu ? "ملازمتیں، سرکاری اسکیمیں اور داخلے ایک جگہ" : "Jobs, Schemes and Admissions in one place";
+        document.getElementById("heroTitle").textContent = isUrdu ? "ملازمتیں، اسکیمیں اور داخلے ایک جگہ" : "Jobs, Schemes and Admissions in one place";
         document.getElementById("heroSub").textContent = isUrdu ? "پاکستان کے لیے واضح اور آسان معلومات۔" : "Clear and simple information for Pakistan.";
         e.target.textContent = isUrdu ? "English" : "اردو";
       });
 
-      openAdminBtn.addEventListener("click", () => {
-        adminModalCard.classList.toggle("small", adminPanelView.style.display === "none");
-        adminModal.style.display = "flex";
-      });
-      closeAdminBtn.addEventListener("click", () => { adminModal.style.display = "none"; });
-      adminModal.addEventListener("click", (e) => { if (e.target === adminModal) adminModal.style.display = "none"; });
-
+      const adminModal = document.getElementById("adminModal");
+      const adminCard = document.getElementById("adminModalCard");
+      const loginView = document.getElementById("loginView");
+      const adminPanelView = document.getElementById("adminPanelView");
+      function openAdmin() { adminCard.classList.toggle("small", adminPanelView.style.display === "none"); adminModal.style.display = "flex"; }
+      if (window.location.hash === "#admin") openAdmin();
+      window.addEventListener("hashchange", () => { if (window.location.hash === "#admin") openAdmin(); });
+      document.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); openAdmin(); } });
+      document.getElementById("closeAdminBtn").addEventListener("click", () => { adminModal.style.display = "none"; });
       document.getElementById("loginSubmitBtn").addEventListener("click", () => {
-        if (adminPass.value === "admin123") {
-          loginView.style.display = "none";
-          adminPanelView.style.display = "block";
-          adminModalCard.classList.remove("small");
-          document.getElementById("adminModalTitle").textContent = "Admin Dashboard";
-          loginMsg.textContent = "";
-          renderManageList();
-        } else {
-          loginMsg.textContent = "Wrong password! (Default: admin123)";
-        }
+        if (document.getElementById("adminPass").value === "admin123") {
+          loginView.style.display = "none"; adminPanelView.style.display = "block"; adminCard.classList.remove("small");
+          document.getElementById("adminModalTitle").textContent = "Admin Dashboard"; document.getElementById("loginMsg").textContent = "";
+          syncFooterConfig(); renderManageList();
+        } else { document.getElementById("loginMsg").textContent = "Wrong password (admin123)"; }
+      });
+
+      document.querySelectorAll(".admin-tab").forEach((t) => {
+        t.addEventListener("click", () => {
+          if (t.dataset.tab === "logoutTab") {
+            loginView.style.display = "block"; adminPanelView.style.display = "none"; adminCard.classList.add("small");
+            document.getElementById("adminModalTitle").textContent = "Admin Login"; document.getElementById("adminPass").value = ""; adminModal.style.display = "none"; return;
+          }
+          switchTab(t.dataset.tab);
+        });
       });
 
       document.getElementById("savePostBtn").addEventListener("click", () => {
         const editId = document.getElementById("editPostId").value;
         const title = document.getElementById("newTitle").value.trim();
+        if (!title) return;
         const cat = document.getElementById("newCat").value;
         const lastDate = document.getElementById("newLastDate").value.trim() || "31-01-2027";
+        const archived = document.getElementById("newArchived").checked;
         const body = document.getElementById("newBody").value.trim();
-        const videoUrl = document.getElementById("newVideo").value.trim();
-        if (!title) return;
-
-        const today = new Date();
-        const postDate = `${String(today.getDate()).padStart(2, "0")}-${String(today.getMonth() + 1).padStart(2, "0")}-${today.getFullYear()}`;
-
-        if (editId) {
-          const target = posts.find((p) => p.id === editId);
-          if (target) {
-            target.title = title;
-            target.category = cat;
-            target.archived = cat === "Archive";
-            target.lastDate = lastDate;
-            target.body = body;
-            target.videoUrl = videoUrl;
-          }
-        } else {
-          posts.unshift({
-            id: "p" + Date.now(),
-            title,
-            category: cat,
-            postDate,
-            lastDate,
-            archived: cat === "Archive",
-            body,
-            videoUrl
-          });
-        }
-
-        savePosts(posts);
+        const adDetails = document.getElementById("newAd").value.trim();
+        const applyUrl = document.getElementById("newApplyUrl").value.trim();
+        const videoUrl = document.getElementById("newVideoUrl").value.trim();
+        const now = new Date();
+        const postDate = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+        if (editId) { const item = posts.find((p) => p.id === editId); if (item) Object.assign(item, { title, category: cat, lastDate, archived, body, adDetails, applyUrl, videoUrl }); }
+        else { posts.unshift({ id: "p" + Date.now(), title, category: cat, postDate, lastDate, archived, body, adDetails, applyUrl, videoUrl }); }
+        localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
         document.getElementById("editPostId").value = "";
-        document.getElementById("newTitle").value = "";
-        document.getElementById("newLastDate").value = "";
-        document.getElementById("newBody").value = "";
-        document.getElementById("newVideo").value = "";
+        ["newTitle", "newLastDate", "newBody", "newAd", "newApplyUrl", "newVideoUrl"].forEach((id) => { document.getElementById(id).value = ""; });
+        document.getElementById("newArchived").checked = false;
         document.getElementById("savePostBtn").textContent = "Publish Post";
-        renderPosts();
-        switchAdminTab("manageTab");
+        renderAll(); switchTab("manageTab");
       });
 
-      renderPosts();
+      document.getElementById("saveConfigBtn").addEventListener("click", () => {
+        config = { description: document.getElementById("cfgDesc").value.trim(), about: document.getElementById("cfgAbout").value.trim(), contact: document.getElementById("cfgContact").value.trim() };
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+        syncFooterConfig();
+        alert("About & Contact updated.");
+      });
+
+      syncFooterConfig();
+      renderAll();
     });
   </script>
 </body>
