@@ -5,285 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PakServicesPK - Jobs, Schemes and Admissions</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f8fafc;
-      color: #0f172a;
-      line-height: 1.45;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* ===== TOP DISCLAIMER BAR ===== */
-    .top-disclaimer {
-      background-color: #064e3b;
-      color: #d1fae5;
-      text-align: center;
-      font-size: 12px;
-      padding: 6px 12px;
-    }
-
-    /* ===== HEADER ===== */
-    header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #064e3b;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .brand-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      background-color: #fef3c7;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      color: #b45309;
-      font-size: 16px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-outline {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: #ffffff;
-    }
-
-    .btn-outline:hover {
-      background: #f1f5f9;
-    }
-
-    .nav-bar {
-      display: flex;
-      gap: 20px;
-      padding: 8px 0 12px;
-      flex-wrap: wrap;
-    }
-
-    .nav-bar a {
-      text-decoration: none;
-      color: #334155;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-bar a.active,
-    .nav-bar a:hover {
-      color: #047857;
-    }
-
-    /* ===== HERO BANNER ===== */
-    .hero-wrapper {
-      padding: 18px 0;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #022c22 0%, #065f46 55%, #059669 100%);
-      border-radius: 12px;
-      padding: 28px 24px;
-      color: #ffffff;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      font-size: 14px;
-      color: #d1fae5;
-      margin-bottom: 18px;
-    }
-
-    .search-box {
-      display: flex;
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 4px;
-      max-width: 520px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 10px 12px;
-      font-size: 14px;
-      color: #0f172a;
-      border-radius: 6px;
-    }
-
-    .search-box button {
-      background-color: #d97706;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 22px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .search-box button:hover {
-      background-color: #b45309;
-    }
-
-    /* ===== 4 CATEGORY QUICK CARDS ===== */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .cat-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-
-    .cat-card:hover {
-      border-color: #10b981;
-    }
-
-    /* ===== LATEST UPDATES SECTION ===== */
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-      border-left: 4px solid #d97706;
-      padding-left: 10px;
-      margin-bottom: 14px;
-    }
-
-    .updates-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .post-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-
-    .post-card:hover {
-      border-color: #059669;
-      background-color: #f8fafc;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #064e3b; font-size: 20px; font-weight: 800; }
+    .brand-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #b45309; font-size: 16px; }
+    .header-actions { display: flex; gap: 10px; }
+    .btn-outline { text-decoration: none; font-size: 13px; font-weight: 600; color: #0f172a; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; background: #fff; cursor: pointer; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .nav-bar { display: flex; gap: 20px; padding: 8px 0 12px; flex-wrap: wrap; }
+    .nav-bar a { text-decoration: none; color: #334155; font-size: 14px; font-weight: 600; }
+    .nav-bar a.active, .nav-bar a:hover { color: #047857; }
+    main { flex: 1; }
+    .hero-wrapper { padding: 18px 0; }
+    .hero { background: linear-gradient(120deg, #022c22 0%, #065f46 55%, #059669 100%); border-radius: 12px; padding: 28px 24px; color: #fff; }
+    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: #d1fae5; margin-bottom: 18px; }
+    .search-box { display: flex; background: #fff; border-radius: 8px; padding: 4px; max-width: 520px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    .search-box input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 14px; color: #0f172a; border-radius: 6px; }
+    .search-box button { background: #d97706; color: #fff; border: none; border-radius: 6px; padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .search-box button:hover { background: #b45309; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .cat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+    .cat-card:hover { border-color: #10b981; }
+    .section-title { font-size: 18px; font-weight: 800; color: #0f172a; border-left: 4px solid #d97706; padding-left: 10px; margin-bottom: 14px; }
+    .updates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 36px; }
+    .post-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); }
+    .post-card:hover { border-color: #059669; background: #f8fafc; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
     .badge-schemes { background: #dcfce7; color: #166534; }
-    .badge-jobs    { background: #e0f2fe; color: #075985; }
-    .badge-latest  { background: #fef3c7; color: #92400e; }
-    .badge-adm     { background: #ede9fe; color: #5b21b6; }
-
-    .post-info h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-
-    .post-meta {
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      .cat-grid { grid-template-columns: repeat(2, 1fr); }
-      .updates-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 22px; }
-    }
+    .badge-jobs { background: #e0f2fe; color: #075985; }
+    .badge-latest { background: #fef3c7; color: #92400e; }
+    .badge-adm { background: #ede9fe; color: #5b21b6; }
+    .post-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .post-meta { font-size: 12px; color: #64748b; }
+    .bottom-disclaimer { background: #064e3b; color: #d1fae5; text-align: center; font-size: 12px; padding: 10px 12px; margin-top: auto; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { background: #fff; border-radius: 10px; max-width: 420px; width: 100%; padding: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { color: #064e3b; }
+    .modal-close { border: none; background: none; font-size: 22px; cursor: pointer; }
+    .modal-input { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
+    .modal-btn-green { width: 100%; background: #065f46; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .modal-btn-amber { width: 100%; background: #d97706; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media (max-width: 768px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } .updates-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 22px; } }
   </style>
 </head>
 <body>
-
-  <!-- DISCLAIMER -->
-  <div class="top-disclaimer">
-    Private information portal • Not a government website
-  </div>
-
-  <!-- HEADER -->
   <header>
     <div class="container">
       <div class="header-top">
-        <a href="#" class="brand">
-          <span class="brand-icon">🏛</span>
-          PakServicesPK
-        </a>
+        <a href="#" class="brand"><span class="brand-icon">🏛</span>PakServicesPK</a>
         <div class="header-actions">
-          <a href="#urdu" class="btn-outline">اردو</a>
+          <button type="button" id="langToggle" class="btn-outline">اردو</button>
           <a href="#admin-login" class="btn-outline">Admin Login</a>
         </div>
       </div>
-
       <nav class="nav-bar">
         <a href="#" class="active">Home</a>
         <a href="#latest">Latest Updates</a>
@@ -295,11 +74,10 @@
   </header>
 
   <main class="container">
-    <!-- HERO BANNER -->
     <section class="hero-wrapper">
       <div class="hero">
-        <h1>Jobs, Schemes and Admissions in one place</h1>
-        <p>Clear and simple information for Pakistan.</p>
+        <h1 id="heroTitle">Jobs, Schemes and Admissions in one place</h1>
+        <p id="heroSub">Clear and simple information for Pakistan.</p>
         <form class="search-box" onsubmit="return false;">
           <input type="text" placeholder="Search..." />
           <button type="submit">Search</button>
@@ -307,7 +85,6 @@
       </div>
     </section>
 
-    <!-- 4 CATEGORY CARDS -->
     <section class="cat-grid">
       <a href="#latest" class="cat-card">⚡ Latest Updates</a>
       <a href="#govt-jobs" class="cat-card">💼 Govt Jobs</a>
@@ -315,46 +92,135 @@
       <a href="#admissions" class="cat-card">🎓 Admissions</a>
     </section>
 
-    <!-- LATEST UPDATES GRID -->
     <section id="latest">
       <h2 class="section-title">Latest Updates</h2>
       <div class="updates-grid">
-
         <a href="#post-youth" class="post-card">
           <span class="badge badge-schemes">Govt Schemes</span>
-          <div class="post-info">
-            <h3>Youth Skill &amp; Digital Support Scheme 2027</h3>
-            <div class="post-meta">25-12-2026 • Last date: 31-01-2027</div>
-          </div>
+          <div class="post-info"><h3>Youth Skill &amp; Digital Support Scheme 2027</h3><div class="post-meta">25-12-2026 • Last date: 31-01-2027</div></div>
         </a>
-
         <a href="#post-adm" class="post-card">
           <span class="badge badge-adm">Admissions</span>
-          <div class="post-info">
-            <h3>University &amp; College Admissions (Spring 2027)</h3>
-            <div class="post-meta">25-12-2026 • Last date: 20-01-2027</div>
-          </div>
+          <div class="post-info"><h3>University &amp; College Admissions (Spring 2027)</h3><div class="post-meta">25-12-2026 • Last date: 20-01-2027</div></div>
         </a>
-
         <a href="#post-jobs" class="post-card">
           <span class="badge badge-jobs">Govt Jobs</span>
-          <div class="post-info">
-            <h3>Latest Government Jobs 2026–2027: Administrative &amp; IT Staff</h3>
-            <div class="post-meta">25-12-2026 • Last date: 15-01-2027</div>
-          </div>
+          <div class="post-info"><h3>Latest Government Jobs 2026–2027: Administrative &amp; IT Staff</h3><div class="post-meta">25-12-2026 • Last date: 15-01-2027</div></div>
         </a>
-
         <a href="#post-sample" class="post-card">
           <span class="badge badge-latest">Latest Updates</span>
-          <div class="post-info">
-            <h3>SAMPLE post 1 (sirf misaal)</h3>
-            <div class="post-meta">24-12-2026 • Last date: 25-01-2027</div>
-          </div>
+          <div class="post-info"><h3>SAMPLE post 1 (sirf misaal)</h3><div class="post-meta">24-12-2026 • Last date: 25-01-2027</div></div>
         </a>
-
       </div>
     </section>
   </main>
 
+  <footer class="bottom-disclaimer">Private information portal • Not a government website</footer>
+
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Admin Login</h3><button type="button" id="closeAdminBtn" class="modal-close">&times;</button></div>
+      <div id="loginView">
+        <input id="adminPass" type="password" placeholder="Enter Admin Password" class="modal-input" />
+        <button type="button" id="loginSubmitBtn" class="modal-btn-green">Login</button>
+        <p id="loginMsg" style="color:#b91c1c; font-size:12px; margin-top:8px;"></p>
+      </div>
+      <div id="adminPanelView" style="display:none;">
+        <p style="color:#047857; font-size:13px; margin-bottom:10px; font-weight:600;">Logged in! Add a quick post:</p>
+        <input id="newTitle" type="text" placeholder="Post Title" class="modal-input" />
+        <select id="newCat" class="modal-input">
+          <option value="Govt Jobs">Govt Jobs</option>
+          <option value="Govt Schemes">Govt Schemes</option>
+          <option value="Admissions">Admissions</option>
+          <option value="Latest Updates">Latest Updates</option>
+        </select>
+        <input id="newLastDate" type="text" placeholder="Last Date (DD-MM-YYYY)" class="modal-input" />
+        <button type="button" id="addPostBtn" class="modal-btn-amber">Publish Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.querySelector(".search-box input");
+      const searchForm = document.querySelector(".search-box");
+      const updatesGrid = document.querySelector(".updates-grid");
+      const navLinks = document.querySelectorAll(".nav-bar a, .cat-card");
+      let activeCategory = "all";
+
+      function filterPosts() {
+        const query = (searchInput?.value || "").toLowerCase().trim();
+        updatesGrid.querySelectorAll(".post-card").forEach((card) => {
+          const badgeText = (card.querySelector(".badge")?.textContent || "").toLowerCase();
+          const titleText = (card.querySelector("h3")?.textContent || "").toLowerCase();
+          const matchesCategory = activeCategory === "all" || activeCategory === "latest updates" || badgeText.includes(activeCategory);
+          const matchesSearch = !query || titleText.includes(query) || badgeText.includes(query);
+          card.style.display = matchesCategory && matchesSearch ? "flex" : "none";
+        });
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const text = link.textContent.toLowerCase();
+          if (text.includes("home") || text.includes("latest")) activeCategory = "all";
+          else if (text.includes("job")) activeCategory = "govt jobs";
+          else if (text.includes("scheme")) activeCategory = "govt schemes";
+          else if (text.includes("admission")) activeCategory = "admissions";
+          document.querySelectorAll(".nav-bar a").forEach((a) => a.classList.remove("active"));
+          if (link.closest(".nav-bar")) link.classList.add("active");
+          filterPosts();
+          document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      searchInput?.addEventListener("input", filterPosts);
+      searchForm?.addEventListener("submit", (e) => { e.preventDefault(); filterPosts(); document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" }); });
+
+      const langToggle = document.getElementById("langToggle");
+      let isUrdu = false;
+      langToggle?.addEventListener("click", () => {
+        isUrdu = !isUrdu;
+        document.getElementById("heroTitle").textContent = isUrdu ? "ملازمتیں، سرکاری اسکیمیں اور داخلے ایک جگہ" : "Jobs, Schemes and Admissions in one place";
+        document.getElementById("heroSub").textContent = isUrdu ? "پاکستان کے لیے واضح اور آسان معلومات۔" : "Clear and simple information for Pakistan.";
+        langToggle.textContent = isUrdu ? "English" : "اردو";
+      });
+
+      const adminBtn = document.querySelector('a[href="#admin-login"]');
+      const adminModal = document.getElementById("adminModal");
+      const closeAdminBtn = document.getElementById("closeAdminBtn");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+      const adminPass = document.getElementById("adminPass");
+      const loginView = document.getElementById("loginView");
+      const adminPanelView = document.getElementById("adminPanelView");
+      const loginMsg = document.getElementById("loginMsg");
+
+      adminBtn?.addEventListener("click", (e) => { e.preventDefault(); adminModal.style.display = "flex"; });
+      closeAdminBtn?.addEventListener("click", () => { adminModal.style.display = "none"; });
+      loginSubmitBtn?.addEventListener("click", () => {
+        if (adminPass.value === "admin123") { loginView.style.display = "none"; adminPanelView.style.display = "block"; loginMsg.textContent = ""; }
+        else { loginMsg.textContent = "Wrong password! (Default test: admin123)"; }
+      });
+
+      document.getElementById("addPostBtn")?.addEventListener("click", () => {
+        const title = document.getElementById("newTitle").value.trim();
+        const cat = document.getElementById("newCat").value;
+        const lastDate = document.getElementById("newLastDate").value.trim() || "31-01-2027";
+        if (!title) return;
+        const badgeClass = cat === "Govt Jobs" ? "badge-jobs" : cat === "Govt Schemes" ? "badge-schemes" : cat === "Admissions" ? "badge-adm" : "badge-latest";
+        const today = new Date();
+        const postDate = `${String(today.getDate()).padStart(2, "0")}-${String(today.getMonth() + 1).padStart(2, "0")}-${today.getFullYear()}`;
+        const card = document.createElement("a");
+        card.href = "#";
+        card.className = "post-card";
+        card.innerHTML = `<span class="badge ${badgeClass}">${cat}</span><div class="post-info"><h3>${title}</h3><div class="post-meta">${postDate} • Last date: ${lastDate}</div></div>`;
+        updatesGrid.prepend(card);
+        document.getElementById("newTitle").value = "";
+        adminModal.style.display = "none";
+        activeCategory = "all";
+        filterPosts();
+      });
+    });
+  </script>
 </body>
 </html>
