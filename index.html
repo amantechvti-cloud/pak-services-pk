@@ -538,38 +538,186 @@ body.urdu-mode .article-card {
 
   if (bodyEl) bodyEl.value = raw;
 });
-    function buildFourColTable(rawText, title, lastDate, applyUrl) {
+    function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatInline(text) {
+  return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+function parseMarkdownTable(lines) {
+  const rows = lines
+    .map(l => l.trim())
+    .filter(l => l.startsWith('|') && l.endsWith('|'))
+    .filter(l => !/^\|[\s:-]+\|(\s*\|[\s:-]+\|)*$/.test(l));
+
+  if (rows.length < 2) return null;
+
+  const splitRow = r => r.slice(1, -1).split('|').map(c => c.trim());
+  const headers = splitRow(rows[0]);
+  const bodyRows = rows.slice(1).map(splitRow);
+
+  const ths = headers.map(h => `<th>${formatInline(h)}</th>`).join('');
+  const trs = bodyRows
+    .map(cols => `<tr>${cols.map(c => `<td>${formatInline(c)}</td>`).join('')}</tr>`)
+    .join('');
+
+  return `<div class="ps-auto-table-wrap"><table class="ps-auto-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+
+function articleToCleanHtml(rawText) {
+  const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+  let listType = null;
+
+  const closeList = () => {
+    if (listType) {
+      out.push(listType === 'ol' ? '</ol>' : '</ul>');
+      listType = null;
+    }
+  };
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+
+    if (!line || line === '---') {
+      closeList();
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('|')) {
+      closeList();
+      const tableLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        tableLines.push(lines[i]);
+        i++;
+      }
+      const tableHtml = parseMarkdownTable(tableLines);
+      if (tableHtml) out.push(tableHtml);
+      continue;
+    }
+
+    if (/^###\s+/.test(line)) {
+      closeList();
+      out.push(`<h4>${formatInline(line.replace(/^###\s+/, ''))}</h4>`);
+      i++;
+      continue;
+    }
+    if (/^##\s+/.test(line)) {
+      closeList();
+      out.push(`<h3>${formatInline(line.replace(/^##\s+/, ''))}</h3>`);
+      i++;
+      continue;
+    }
+    if (/^#\s+/.test(line)) {
+      closeList();
+      out.push(`<h2>${formatInline(line.replace(/^#\s+/, ''))}</h2>`);
+      i++;
+      continue;
+    }
+
+    if (/^>\s*/.test(line)) {
+      closeList();
+      out.push(`<blockquote>${formatInline(line.replace(/^>\s*/, ''))}</blockquote>`);
+      i++;
+      continue;
+    }
+
+    if (/^[-*•]\s+/.test(line)) {
+      if (listType !== 'ul') {
+        closeList();
+        out.push('<ul>');
+        listType = 'ul';
+      }
+      out.push(`<li>${formatInline(line.replace(/^[-*•]\s+/, ''))}</li>`);
+      i++;
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(line)) {
+      if (listType !== 'ol') {
+        closeList();
+        out.push('<ol>');
+        listType = 'ol';
+      }
+      out.push(`<li>${formatInline(line.replace(/^\d+\.\s+/, ''))}</li>`);
+      i++;
+      continue;
+    }
+
+    closeList();
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^(#{1,3}\s+|[-*•]\s+|\d+\.\s+|>\s*|\||---$)/.test(lines[i].trim())
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    out.push(`<p>${formatInline(paraLines.join(' '))}</p>`);
+  }
+
+  closeList();
+  return out.join('\n');
+}
+
+function buildFourColTable(rawText, title, lastDate, applyUrl) {
   const lines = (rawText || '').split('\n').map(l => l.trim()).filter(Boolean);
-  const dept = (title || lines[0] || 'General Notice').slice(0, 60);
+  const dept = escapeHtml((title || lines[0] || 'General Notice').slice(0, 60));
   const posLine = lines.find(l => /bps-|seats|positions|posts|assistant|officer|clerk|operator/i.test(l)) || 'Multiple Positions';
-  const positions = posLine.slice(0, 80);
-  const deadline = lastDate || 'Check Ad';
+  const positions = escapeHtml(posLine.slice(0, 80));
+  const deadline = escapeHtml(lastDate || 'Check Ad');
   const linkCell = applyUrl
-    ? `<a href="${applyUrl}" target="_blank" rel="noopener noreferrer">Official Link</a>`
+    ? `<a href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">Official Link</a>`
     : 'See Details';
 
   return `
-    <table class="ps-auto-table">
-      <thead>
-        <tr>
-          <th>Organization</th>
-          <th>Positions</th>
-          <th>Last Date</th>
-          <th>Apply Link</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>${dept}</td>
-          <td>${positions}</td>
-          <td>${deadline}</td>
-          <td>${linkCell}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="ps-auto-table-wrap">
+      <table class="ps-auto-table">
+        <thead>
+          <tr>
+            <th>Organization</th>
+            <th>Positions</th>
+            <th>Last Date</th>
+            <th>Apply Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>${dept}</td>
+            <td>${positions}</td>
+            <td>${deadline}</td>
+            <td>${linkCell}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
+document.addEventListener('click', (e) => {
+  const btn = e.target && (e.target.id === 'autoFillBtn' || e.target.closest('#autoFillBtn'));
+  if (!btn) return;
+
+  setTimeout(() => {
+    const rawText = document.getElementById('rawAdInput')?.value || '';
+    const title = document.querySelector('input[placeholder*="Title"], #postTitle')?.value || '';
+    const lastDate = document.querySelector('input[placeholder*="DD-MM-YYYY"], #lastDate')?.value || '';
+    const applyUrl = document.querySelector('input[placeholder*="Apply URL"], #applyUrl')?.value || '';
+    const wrap = document.getElementById('autoTablePreviewWrap');
+    if (!wrap) return;
+
+    wrap.innerHTML = buildFourColTable(rawText, title, lastDate, applyUrl);
+    wrap.style.display = 'block';
+  }, 50);
+});
 document.addEventListener('click', (e) => {
   const btn = e.target && (e.target.id === 'autoFillBtn' || e.target.closest('#autoFillBtn'));
   if (!btn) return;
