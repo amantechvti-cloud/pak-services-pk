@@ -337,25 +337,35 @@ body.urdu-mode .article-card {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function openPostPage(post) {
-        const badge = document.getElementById("artBadge");
-        badge.textContent = post.archived ? "Archived / Expired" : post.category;
-        badge.className = "badge " + getBadgeClass(post.category, post.archived);
-        document.getElementById("artTitle").textContent = post.title;
-        document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate}`;
-        document.getElementById("artBody").textContent = post.body || "Details will be updated soon.";
-        document.getElementById("artAd").textContent = post.adDetails || "Official advertisement details not attached yet.";
-        const applyBtn = document.getElementById("artApplyBtn");
-        const safeApply = isSafeUrl(post.applyUrl) ? post.applyUrl : "";
-        applyBtn.style.display = safeApply ? "inline-block" : "none";
-        if (safeApply) applyBtn.href = safeApply;
-        const ytBtn = document.getElementById("artVideoBtn");
-        const safeVideo = isSafeUrl(post.videoUrl) ? post.videoUrl : "";
-        ytBtn.style.display = safeVideo ? "inline-block" : "none";
-        if (safeVideo) ytBtn.href = safeVideo;
-        showView("article");
-      }
+     function openPostPage(post) {
+  const badge = document.getElementById("artBadge");
+  badge.textContent = post.archived ? "Archived / Expired" : post.category;
+  badge.className = "badge " + getBadgeClass(post.category, post.archived);
+  document.getElementById("artTitle").textContent = post.title;
+  document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate}`;
 
+  const rawBody = post.body || "Details will be updated soon.";
+  const bodyEl = document.getElementById("artBody");
+  const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(rawBody);
+
+  if (hasHtmlTags) {
+    bodyEl.innerHTML = rawBody;
+  } else if (typeof articleToCleanHtml === "function") {
+    bodyEl.innerHTML = articleToCleanHtml(rawBody);
+  } else {
+    bodyEl.textContent = rawBody;
+  }
+
+  document.getElementById("artAd").textContent = post.adDetails || "Official advertisement details not attached yet.";
+  const applyBtn = document.getElementById("artApplyBtn");
+  const safeApply = isSafeUrl(post.applyUrl) ? post.applyUrl : "";
+  applyBtn.style.display = safeApply ? "inline-block" : "none";
+  if (safeApply) applyBtn.href = safeApply;
+  const ytBtn = document.getElementById("artVideoBtn");
+  const safeVideo = isSafeUrl(post.videoUrl) ? post.videoUrl : "";
+  ytBtn.style.display = safeVideo ? "inline-block" : "none";
+  if (safeVideo) ytBtn.href = safeVideo;
+}
       function makeCard(post) {
         const card = document.createElement("div");
         card.className = "post-card";
