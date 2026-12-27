@@ -229,6 +229,10 @@ body.urdu-mode .article-card {
       </div>
       <div id="adminPanelView" style="display:none;">
         <div class="admin-tabs">
+          <div style="margin-bottom:12px;padding:10px;background:#f6fbf8;border:1px solid #d1e7dd;border-radius:8px;">
+  <textarea id="rawAdInput" rows="4" placeholder="Paste raw job ad or article text here..." style="width:100%;margin-bottom:8px;padding:8px;"></textarea>
+  <button type="button" id="autoFillBtn" style="padding:6px 14px;background:#0f5132;color:#fff;border:none;border-radius:6px;cursor:pointer;">Auto-Fill Post</button>
+</div>
           <button type="button" class="admin-tab active" data-tab="addTab">+ Add / Edit Post</button>
           <button type="button" class="admin-tab" data-tab="manageTab">Posts</button>
           <button type="button" class="admin-tab" data-tab="pagesTab">About &amp; Contact</button>
@@ -509,6 +513,26 @@ body.urdu-mode .article-card {
       syncFooterConfig();
       renderAll();
     });
+    document.getElementById("autoFillBtn")?.addEventListener("click", () => {
+  const raw = (document.getElementById("rawAdInput")?.value || "").trim();
+  if (!raw) return;
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const titleEl = document.querySelector('#newTitle, #postTitle, input[placeholder*="Title"]');
+  const dateEl = document.querySelector('#postDate, input[placeholder*="DD-MM-YYYY"]');
+  const bodyEl = document.querySelector('#postBody, textarea[placeholder*="details"], textarea');
+  const applyEl = document.querySelector('#postApplyUrl, input[placeholder*="Apply"], input[placeholder*="https"]');
+
+  if (titleEl && lines[0]) titleEl.value = lines[0];
+
+  const dateMatch = raw.match(/\b(\d{2}-\d{2}-\d{4})\b/);
+  if (dateEl && dateMatch) dateEl.value = dateMatch[1];
+
+  const urlMatch = raw.match(/https?:\/\/[^\s]+/);
+  if (applyEl && urlMatch) applyEl.value = urlMatch[0];
+
+  if (bodyEl) bodyEl.value = raw;
+});
   </script>
 </body>
 </html>
