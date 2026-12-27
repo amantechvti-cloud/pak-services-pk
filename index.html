@@ -262,6 +262,7 @@ body.urdu-mode .article-card {
             <input id="newApplyUrl" type="url" placeholder="Official Apply URL (https://...)" class="modal-input" />
             <input id="newVideoUrl" type="url" placeholder="YouTube Guide URL (optional)" class="modal-input" />
           </div>
+          <div id="autoTablePreviewWrap" class="ps-auto-table-wrap" style="display:none;"></div>
           <button type="button" id="savePostBtn" class="btn-amber full-width">Publish Post</button>
         </div>
         <div id="manageTab" style="display:none;"><div id="manageList"></div></div>
@@ -536,6 +537,54 @@ body.urdu-mode .article-card {
   if (applyEl && urlMatch) applyEl.value = urlMatch[0];
 
   if (bodyEl) bodyEl.value = raw;
+});
+    function buildFourColTable(rawText, title, lastDate, applyUrl) {
+  const lines = (rawText || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const dept = (title || lines[0] || 'General Notice').slice(0, 60);
+  const posLine = lines.find(l => /bps-|seats|positions|posts|assistant|officer|clerk|operator/i.test(l)) || 'Multiple Positions';
+  const positions = posLine.slice(0, 80);
+  const deadline = lastDate || 'Check Ad';
+  const linkCell = applyUrl
+    ? `<a href="${applyUrl}" target="_blank" rel="noopener noreferrer">Official Link</a>`
+    : 'See Details';
+
+  return `
+    <table class="ps-auto-table">
+      <thead>
+        <tr>
+          <th>Organization</th>
+          <th>Positions</th>
+          <th>Last Date</th>
+          <th>Apply Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>${dept}</td>
+          <td>${positions}</td>
+          <td>${deadline}</td>
+          <td>${linkCell}</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target && (e.target.id === 'autoFillBtn' || e.target.closest('#autoFillBtn'));
+  if (!btn) return;
+
+  setTimeout(() => {
+    const rawText = document.getElementById('rawAdInput')?.value || '';
+    const title = document.querySelector('input[placeholder*="Title"], #postTitle')?.value || '';
+    const lastDate = document.querySelector('input[placeholder*="DD-MM-YYYY"], #lastDate')?.value || '';
+    const applyUrl = document.querySelector('input[placeholder*="Apply URL"], #applyUrl')?.value || '';
+    const wrap = document.getElementById('autoTablePreviewWrap');
+    if (!wrap) return;
+
+    wrap.innerHTML = buildFourColTable(rawText, title, lastDate, applyUrl);
+    wrap.style.display = 'block';
+  }, 50);
 });
   </script>
 </body>
