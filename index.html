@@ -520,7 +520,7 @@ body.urdu-mode .article-card {
   const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const titleEl = document.querySelector('#newTitle, #postTitle, input[placeholder*="Title"]');
   const dateEl = document.querySelector('#postDate, input[placeholder*="DD-MM-YYYY"]');
-  const bodyEl = document.querySelector('#postBody, textarea[placeholder*="details"], textarea');
+  const bodyEl = document.querySelector('textarea[placeholder*="Full post details"], textarea[placeholder*="details"]:not(#rawAdInput)');
   const applyEl = document.querySelector('#postApplyUrl, input[placeholder*="Apply"], input[placeholder*="https"]');
 
   if (titleEl && lines[0]) titleEl.value = lines[0];
