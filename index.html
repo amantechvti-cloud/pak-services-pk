@@ -107,23 +107,7 @@
       .updates-grid, .form-row { grid-template-columns: 1fr; }
       .hero h1 { font-size: 21px; }
     }
-    body.urdu-mode,
-[lang="ur"],
-.urdu-text {
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Arial, sans-serif;
-  line-height: 2.1;
-}
-body.urdu-mode .hero,
-body.urdu-mode .article-card {
-  direction: rtl;
-  text-align: right;
-}
-    .ps-auto-table-wrap { width: 100%; overflow-x: auto; margin: 14px 0; }
-.ps-auto-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.ps-auto-table th, .ps-auto-table td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; vertical-align: top; }
-.ps-auto-table th { background: #f3f4f6; font-weight: 600; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <header>
@@ -233,10 +217,6 @@ body.urdu-mode .article-card {
       </div>
       <div id="adminPanelView" style="display:none;">
         <div class="admin-tabs">
-          <div style="margin-bottom:12px;padding:10px;background:#f6fbf8;border:1px solid #d1e7dd;border-radius:8px;">
-  <textarea id="rawAdInput" rows="4" placeholder="Paste raw job ad or article text here..." style="width:100%;margin-bottom:8px;padding:8px;"></textarea>
-  <button type="button" id="autoFillBtn" style="padding:6px 14px;background:#0f5132;color:#fff;border:none;border-radius:6px;cursor:pointer;">Auto-Fill Post</button>
-</div>
           <button type="button" class="admin-tab active" data-tab="addTab">+ Add / Edit Post</button>
           <button type="button" class="admin-tab" data-tab="manageTab">Posts</button>
           <button type="button" class="admin-tab" data-tab="pagesTab">About &amp; Contact</button>
@@ -262,7 +242,6 @@ body.urdu-mode .article-card {
             <input id="newApplyUrl" type="url" placeholder="Official Apply URL (https://...)" class="modal-input" />
             <input id="newVideoUrl" type="url" placeholder="YouTube Guide URL (optional)" class="modal-input" />
           </div>
-          <div id="autoTablePreviewWrap" class="ps-auto-table-wrap" style="display:none;"></div>
           <button type="button" id="savePostBtn" class="btn-amber full-width">Publish Post</button>
         </div>
         <div id="manageTab" style="display:none;"><div id="manageList"></div></div>
@@ -337,35 +316,25 @@ body.urdu-mode .article-card {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-     function openPostPage(post) {
-  const badge = document.getElementById("artBadge");
-  badge.textContent = post.archived ? "Archived / Expired" : post.category;
-  badge.className = "badge " + getBadgeClass(post.category, post.archived);
-  document.getElementById("artTitle").textContent = post.title;
-  document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate}`;
+      function openPostPage(post) {
+        const badge = document.getElementById("artBadge");
+        badge.textContent = post.archived ? "Archived / Expired" : post.category;
+        badge.className = "badge " + getBadgeClass(post.category, post.archived);
+        document.getElementById("artTitle").textContent = post.title;
+        document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate}`;
+        document.getElementById("artBody").textContent = post.body || "Details will be updated soon.";
+        document.getElementById("artAd").textContent = post.adDetails || "Official advertisement details not attached yet.";
+        const applyBtn = document.getElementById("artApplyBtn");
+        const safeApply = isSafeUrl(post.applyUrl) ? post.applyUrl : "";
+        applyBtn.style.display = safeApply ? "inline-block" : "none";
+        if (safeApply) applyBtn.href = safeApply;
+        const ytBtn = document.getElementById("artVideoBtn");
+        const safeVideo = isSafeUrl(post.videoUrl) ? post.videoUrl : "";
+        ytBtn.style.display = safeVideo ? "inline-block" : "none";
+        if (safeVideo) ytBtn.href = safeVideo;
+        showView("article");
+      }
 
-  const rawBody = post.body || "Details will be updated soon.";
-  const bodyEl = document.getElementById("artBody");
-  const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(rawBody);
-
-  if (hasHtmlTags) {
-    bodyEl.innerHTML = rawBody;
-  } else if (typeof articleToCleanHtml === "function") {
-    bodyEl.innerHTML = articleToCleanHtml(rawBody);
-  } else {
-    bodyEl.textContent = rawBody;
-  }
-
-  document.getElementById("artAd").textContent = post.adDetails || "Official advertisement details not attached yet.";
-  const applyBtn = document.getElementById("artApplyBtn");
-  const safeApply = isSafeUrl(post.applyUrl) ? post.applyUrl : "";
-  applyBtn.style.display = safeApply ? "inline-block" : "none";
-  if (safeApply) applyBtn.href = safeApply;
-  const ytBtn = document.getElementById("artVideoBtn");
-  const safeVideo = isSafeUrl(post.videoUrl) ? post.videoUrl : "";
-  ytBtn.style.display = safeVideo ? "inline-block" : "none";
-  if (safeVideo) ytBtn.href = safeVideo;
-}
       function makeCard(post) {
         const card = document.createElement("div");
         card.className = "post-card";
@@ -528,222 +497,6 @@ body.urdu-mode .article-card {
       syncFooterConfig();
       renderAll();
     });
-    document.getElementById("autoFillBtn")?.addEventListener("click", () => {
-  const raw = (document.getElementById("rawAdInput")?.value || "").trim();
-  if (!raw) return;
-
-  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const titleEl = document.querySelector('#newTitle, #postTitle, input[placeholder*="Title"]');
-  const dateEl = document.querySelector('#postDate, input[placeholder*="DD-MM-YYYY"]');
-  const bodyEl = document.querySelector('textarea[placeholder*="Full post details"], textarea[placeholder*="details"]:not(#rawAdInput)');
-  const applyEl = document.querySelector('#postApplyUrl, input[placeholder*="Apply"], input[placeholder*="https"]');
-
-  if (titleEl && lines[0]) titleEl.value = lines[0];
-
-  const dateMatch = raw.match(/\b(\d{2}-\d{2}-\d{4})\b/);
-  if (dateEl && dateMatch) dateEl.value = dateMatch[1];
-
-  const urlMatch = raw.match(/https?:\/\/[^\s]+/);
-  if (applyEl && urlMatch) applyEl.value = urlMatch[0];
-
-  if (bodyEl) bodyEl.value = raw;
-});
-    function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function formatInline(text) {
-  return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-}
-
-function parseMarkdownTable(lines) {
-  const rows = lines
-    .map(l => l.trim())
-    .filter(l => l.startsWith('|') && l.endsWith('|'))
-    .filter(l => !/^\|[\s:-]+\|(\s*\|[\s:-]+\|)*$/.test(l));
-
-  if (rows.length < 2) return null;
-
-  const splitRow = r => r.slice(1, -1).split('|').map(c => c.trim());
-  const headers = splitRow(rows[0]);
-  const bodyRows = rows.slice(1).map(splitRow);
-
-  const ths = headers.map(h => `<th>${formatInline(h)}</th>`).join('');
-  const trs = bodyRows
-    .map(cols => `<tr>${cols.map(c => `<td>${formatInline(c)}</td>`).join('')}</tr>`)
-    .join('');
-
-  return `<div class="ps-auto-table-wrap"><table class="ps-auto-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
-}
-
-function articleToCleanHtml(rawText) {
-  const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
-  const out = [];
-  let i = 0;
-  let listType = null;
-
-  const closeList = () => {
-    if (listType) {
-      out.push(listType === 'ol' ? '</ol>' : '</ul>');
-      listType = null;
-    }
-  };
-
-  while (i < lines.length) {
-    const line = lines[i].trim();
-
-    if (!line || line === '---') {
-      closeList();
-      i++;
-      continue;
-    }
-
-    if (line.startsWith('|')) {
-      closeList();
-      const tableLines = [];
-      while (i < lines.length && lines[i].trim().startsWith('|')) {
-        tableLines.push(lines[i]);
-        i++;
-      }
-      const tableHtml = parseMarkdownTable(tableLines);
-      if (tableHtml) out.push(tableHtml);
-      continue;
-    }
-
-    if (/^###\s+/.test(line)) {
-      closeList();
-      out.push(`<h4>${formatInline(line.replace(/^###\s+/, ''))}</h4>`);
-      i++;
-      continue;
-    }
-    if (/^##\s+/.test(line)) {
-      closeList();
-      out.push(`<h3>${formatInline(line.replace(/^##\s+/, ''))}</h3>`);
-      i++;
-      continue;
-    }
-    if (/^#\s+/.test(line)) {
-      closeList();
-      out.push(`<h2>${formatInline(line.replace(/^#\s+/, ''))}</h2>`);
-      i++;
-      continue;
-    }
-
-    if (/^>\s*/.test(line)) {
-      closeList();
-      out.push(`<blockquote>${formatInline(line.replace(/^>\s*/, ''))}</blockquote>`);
-      i++;
-      continue;
-    }
-
-    if (/^[-*•]\s+/.test(line)) {
-      if (listType !== 'ul') {
-        closeList();
-        out.push('<ul>');
-        listType = 'ul';
-      }
-      out.push(`<li>${formatInline(line.replace(/^[-*•]\s+/, ''))}</li>`);
-      i++;
-      continue;
-    }
-
-    if (/^\d+\.\s+/.test(line)) {
-      if (listType !== 'ol') {
-        closeList();
-        out.push('<ol>');
-        listType = 'ol';
-      }
-      out.push(`<li>${formatInline(line.replace(/^\d+\.\s+/, ''))}</li>`);
-      i++;
-      continue;
-    }
-
-    closeList();
-    const paraLines = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() &&
-      !/^(#{1,3}\s+|[-*•]\s+|\d+\.\s+|>\s*|\||---$)/.test(lines[i].trim())
-    ) {
-      paraLines.push(lines[i].trim());
-      i++;
-    }
-    out.push(`<p>${formatInline(paraLines.join(' '))}</p>`);
-  }
-
-  closeList();
-  return out.join('\n');
-}
-
-function buildFourColTable(rawText, title, lastDate, applyUrl) {
-  const lines = (rawText || '').split('\n').map(l => l.trim()).filter(Boolean);
-  const dept = escapeHtml((title || lines[0] || 'General Notice').slice(0, 60));
-  const posLine = lines.find(l => /bps-|seats|positions|posts|assistant|officer|clerk|operator/i.test(l)) || 'Multiple Positions';
-  const positions = escapeHtml(posLine.slice(0, 80));
-  const deadline = escapeHtml(lastDate || 'Check Ad');
-  const linkCell = applyUrl
-    ? `<a href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">Official Link</a>`
-    : 'See Details';
-
-  return `
-    <div class="ps-auto-table-wrap">
-      <table class="ps-auto-table">
-        <thead>
-          <tr>
-            <th>Organization</th>
-            <th>Positions</th>
-            <th>Last Date</th>
-            <th>Apply Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>${dept}</td>
-            <td>${positions}</td>
-            <td>${deadline}</td>
-            <td>${linkCell}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-}
-
-document.addEventListener('click', (e) => {
-  const btn = e.target && (e.target.id === 'autoFillBtn' || e.target.closest('#autoFillBtn'));
-  if (!btn) return;
-
-  setTimeout(() => {
-    const rawText = document.getElementById('rawAdInput')?.value || '';
-    const title = document.querySelector('input[placeholder*="Title"], #postTitle')?.value || '';
-    const lastDate = document.querySelector('input[placeholder*="DD-MM-YYYY"], #lastDate')?.value || '';
-    const applyUrl = document.querySelector('input[placeholder*="Apply URL"], #applyUrl')?.value || '';
-    const wrap = document.getElementById('autoTablePreviewWrap');
-    if (!wrap) return;
-
-    wrap.innerHTML = buildFourColTable(rawText, title, lastDate, applyUrl);
-    wrap.style.display = 'block';
-  }, 50);
-});
-document.addEventListener('click', (e) => {
-  const btn = e.target && (e.target.id === 'autoFillBtn' || e.target.closest('#autoFillBtn'));
-  if (!btn) return;
-
-  setTimeout(() => {
-    const rawText = document.getElementById('rawAdInput')?.value || '';
-    const title = document.querySelector('input[placeholder*="Title"], #postTitle')?.value || '';
-    const lastDate = document.querySelector('input[placeholder*="DD-MM-YYYY"], #lastDate')?.value || '';
-    const applyUrl = document.querySelector('input[placeholder*="Apply URL"], #applyUrl')?.value || '';
-    const wrap = document.getElementById('autoTablePreviewWrap');
-    if (!wrap) return;
-
-    wrap.innerHTML = buildFourColTable(rawText, title, lastDate, applyUrl);
-    wrap.style.display = 'block';
-  }, 50);
-});
   </script>
 </body>
 </html>
