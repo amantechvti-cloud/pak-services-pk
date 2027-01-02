@@ -398,6 +398,28 @@
       ((post && post.extraPosts) || []).forEach((row) => clean(row, ["postName", "vacancies", "ageLimit", "qualification"]));
     }
 
+    // Hides pasted lines that the job table already shows; anything different stays
+    function detailsForDisplay(post) {
+      const norm = (v) => String(v || "").toLowerCase().replace(/\s+/g, " ").trim();
+      const rows = [post, ...(post.extraPosts || [])];
+      const shown = new Set([post.lastDate, ...Object.values(post.info || {}), ...rows.flatMap((r) => [r.postName, r.vacancies, r.qualification, r.ageLimit])].filter(Boolean).map(norm));
+      const label = /^\s*(?:post name|vacancies|total vacancies|qualification|education|age limit|last date|department|advertisement date|job location|gender|domicile)\s*[:：]\s*(.+)$/i;
+      return String(post.body || "").split(/\r?\n/).filter((line, i) => {
+        const m = label.exec(line);
+        if (m) return !shown.has(norm(m[1]));
+        return !(i === 0 && norm(post.title).startsWith(norm(line)));
+      }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+    // Fills empty table fields from labelled lines in the pasted text
+    function fillInfoFromBody(post) {
+      const info = Object.assign({}, post.info);
+      [["department", "department"], ["advertisementDate", "advertisement date"], ["location", "job location"], ["gender", "gender"], ["domicile", "domicile"]].forEach(([key, name]) => {
+        const m = new RegExp("^[ \\t]*" + name + "[ \\t]*[:：][ \\t]*(.+)$", "im").exec(post.body || "");
+        if (!info[key] && m) info[key] = m[1].trim();
+      });
+      return info;
+    }
+
     function getBadgeClass(cat, archived) {
       if (archived) return "badge-archive";
       if (cat === CATEGORIES[0]) return "badge-jobs";
@@ -466,14 +488,14 @@
         document.getElementById("artTitle").textContent = isJobPost ? postTitleForDisplay(post) : post.title;
         document.getElementById("artTitle").dir = useUrduJobContent ? "rtl" : "auto";
         document.getElementById("artMeta").textContent = `Posted: ${post.postDate} • ${post.archived ? "Expired" : "Last Date"}: ${post.lastDate || "No deadline"}`;
-        document.getElementById("artBody").textContent = (isJobPost ? postBodyForDisplay(post) : post.body) || (useUrduJobContent ? "نوکری کی مکمل تفصیلات جلد شامل کی جائیں گی۔" : "Job details will be updated soon.");
+        document.getElementById("artBody").textContent = (isJobPost ? (post.body ? detailsForDisplay(Object.assign({}, post, { info: fillInfoFromBody(post) })) : "") : post.body) || (useUrduJobContent ? "نوکری کی مکمل تفصیلات جلد شامل کی جائیں گی۔" : "Job details will be updated soon.");
         document.getElementById("artBody").dir = useUrduJobContent ? "rtl" : "auto";
         const adImage = document.getElementById("artAdImage");
         adImage.style.display = post.adImage ? "block" : "none";
         if (post.adImage) adImage.src = post.adImage; else adImage.removeAttribute("src");
         const jobDetails = document.getElementById("artJobDetails");
         if (post.category === CATEGORIES[0]) {
-          const info = post.info || {};
+          const info = fillInfoFromBody(post);
           const labels = useUrduJobContent
             ? ["عہدے کا نام", "جنس", "محکمہ", "کل آسامیاں", "تعلیمی قابلیت", "عمر کی حد", "تجربہ", "تنخواہ / پے پیکیج", "ملازمت کا مقام", "اشتہار کی تاریخ", "انتخاب کا طریقہ", "ضروری دستاویزات", "اشتہار / کیس نمبر", "درخواست کا طریقہ", "ڈومیسائل", "ملازمت کی نوعیت", "آخری تاریخ"]
             : ["Post Name", "Gender", "Department", "Total Vacancies", "Education / Qualification", "Age Limit", "Experience Required", "Salary / Pay Package", "Job Location", "Advertisement Date", "Selection Procedure", "Required Documents", "Advertisement / Case Number", "How to Apply", "Domicile", "Job Type", "Last Date"];
@@ -494,6 +516,7 @@
         document.querySelector(".ad-box h4").textContent = useUrduJobContent ? "سرکاری اشتہار اور اہم نوٹس" : "Official Advertisement & Notes";
         document.getElementById("artAd").textContent = useUrduJobContent ? (containsUrdu(post.adDetails) ? post.adDetails : (post.adUr || post.adDetails || "سرکاری اشتہار کی تفصیل ابھی شامل نہیں کی گئی۔")) : (post.adDetails || "Official advertisement details not attached yet.");
         document.getElementById("artAd").dir = useUrduJobContent ? "rtl" : "auto";
+        document.querySelector(".ad-box").style.display = !post.adImage && post.adDetails === "Official advertisement source supplied by the publisher." ? "none" : "";
         const pdfBtn = document.getElementById("artPdfBtn");
         const safePdf = isSafeUrl(post.adPdfUrl) ? post.adPdfUrl : "";
         pdfBtn.style.display = safePdf ? "inline-flex" : "none";
